@@ -27,7 +27,6 @@ class MusicTableMenu(
     }
     private val result = SimpleContainer(1)
 
-    // server side only: what the player uploaded in this session
     var audioHash: String? = null
         private set
     var audioName: String? = null
@@ -59,9 +58,7 @@ class MusicTableMenu(
         })
         addStandardInventorySlots(playerInventory, 8, 84)
     }
-
-    /** Called by [Uploads] when a full, valid file has arrived on the server. */
-    fun setAudio(hash: String, name: String) {
+	fun setAudio(hash: String, name: String) {
         audioHash = hash
         audioName = name
         updateResult()
