@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.MapColor
 
 object ModSounds {
-    /** The vanilla jukebox plays this; it has no audio, our client mod plays the real file. */
     val CUSTOM_DISC_SILENT: SoundEvent = run {
         val id = MusicTableMod.id("custom_disc_silent")
         Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id))
@@ -66,7 +65,6 @@ object ModItems {
                     .stacksTo(1)
                     .rarity(Rarity.RARE)
                     .jukeboxPlayable(CUSTOM_DISC_SONG)
-                    // looks like disc 11 by default; the Music Table swaps this per dye
                     .component(DataComponents.ITEM_MODEL, DiscStyle.DEFAULT_MODEL)
             )
         )
