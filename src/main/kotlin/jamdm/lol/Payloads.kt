@@ -6,9 +6,8 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 
 object Net {
-    /** Client -> server packets are limited to 32 KiB, stay below that. */
+    
     const val C2S_CHUNK_SIZE = 30_000
-    /** Server -> client packets are limited to 1 MiB, stay well below that. */
     const val S2C_CHUNK_SIZE = 200_000
     const val MAX_FILE_BYTES = 16 * 1024 * 1024
     const val MAX_NAME_LENGTH = 64
@@ -23,7 +22,6 @@ private fun <T : CustomPacketPayload> codec(
         { buf -> read(buf) }
     )
 
-// ---------------------------------------------------------------- client -> server
 
 data class UploadStartPayload(
     val containerId: Int, val totalSize: Int, val chunkCount: Int, val fileName: String
@@ -65,8 +63,6 @@ data class RequestAudioPayload(val hash: String) : CustomPacketPayload {
         )
     }
 }
-
-// ---------------------------------------------------------------- server -> client
 
 data class PlayDiscPayload(
     val pos: BlockPos, val hash: String, val title: String, val offsetTicks: Int
