@@ -8,14 +8,12 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 
-/** Dye -> which vanilla disc the custom disc looks like. */
 object DiscStyle {
     private const val HASH_KEY = "music_table_hash"
     private const val NAME_KEY = "music_table_name"
 
     val DEFAULT_MODEL: Identifier = Identifier.withDefaultNamespace("music_disc_11")
-
-    // red = Pigstep, yellow = 13, green = Cat, blue = Flurry
+    
     private fun modelName(dye: ItemStack): String? =
         when (BuiltInRegistries.ITEM.getKey(dye.item).path) {
             "red_dye" -> "music_disc_pigstep"
@@ -41,7 +39,6 @@ object DiscStyle {
         return stack
     }
 
-    /** The audio hash stored on a customised disc, or null for a blank / foreign item. */
     fun hashOf(stack: ItemStack): String? {
         if (!stack.`is`(ModItems.CUSTOM_DISC)) return null
         val data = stack.get(DataComponents.CUSTOM_DATA) ?: return null
