@@ -8,7 +8,6 @@ import java.io.ByteArrayOutputStream
 import java.nio.file.Files
 import java.util.UUID
 
-/** Receives the chunked file upload from the Music Table screen. */
 object Uploads {
     private class Session(val containerId: Int, val total: Int, val chunkCount: Int, val name: String) {
         val out = ByteArrayOutputStream(total)
@@ -68,7 +67,6 @@ object Uploads {
     }
 }
 
-/** Streams stored audio to clients that ask for it (throttled, a few chunks per tick). */
 object AudioTransfers {
     private class Pending(val player: ServerPlayer, val payload: AudioChunkPayload)
 
