@@ -14,10 +14,6 @@ import net.minecraft.world.level.block.JukeboxBlock
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity
 import java.util.UUID
 
-/**
- * The vanilla jukebox runs a silent placeholder song for our discs. This tracker notices
- * when a custom disc is in a jukebox and tells nearby clients to play the real audio.
- */
 object JukeboxTracker {
     private const val RANGE = 96.0
 
@@ -34,7 +30,7 @@ object JukeboxTracker {
     private val candidates = ArrayList<Candidate>()
 
     fun init() {
-        // A right click on a jukebox may insert or eject a disc; re-check it for a few ticks.
+
         UseBlockCallback.EVENT.register(UseBlockCallback { _, level, _, hit ->
             if (!level.isClientSide() && level.getBlockState(hit.blockPos).`is`(Blocks.JUKEBOX)) {
                 candidates.add(Candidate(Key(level.dimension(), hit.blockPos.immutable()), 5))
